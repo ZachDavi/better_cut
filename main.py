@@ -1,17 +1,18 @@
+from maya import cmds
 import importlib
-
 import ui, cut
 
 # Recharge les modules à chaque exécution pour prendre en compte les modifications
 importlib.reload(ui)
 importlib.reload(cut)
 
+
 #Fait apparaître le tool
-def show_better_cut():
+def show_better_cut():  
     global better_cut
     
     try:
-        better_cut.close()
+        better_cut.close()  
         better_cut.deleteLater()
     except:
         pass
