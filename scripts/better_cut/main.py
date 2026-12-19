@@ -1,10 +1,10 @@
 from maya import cmds
 import importlib
-import ui, cut
+from . import cut,ui
 
 # Recharge les modules à chaque exécution pour prendre en compte les modifications
-importlib.reload(ui)
 importlib.reload(cut)
+importlib.reload(ui)
 
 
 #Fait apparaître le tool

@@ -1,9 +1,7 @@
 from PySide6.QtWidgets import QWidget,QCheckBox, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QComboBox, QSlider, QDoubleSpinBox
 from PySide6.QtCore import Qt, QTimer
-from maya import cmds, mel
-from cut import Cut
-import importlib
-import maya.api.OpenMaya as om
+from maya import cmds
+from .cut import Cut
 import maya.OpenMayaUI as omui
 from shiboken6 import wrapInstance
 

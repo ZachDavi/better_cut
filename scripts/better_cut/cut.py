@@ -1,4 +1,5 @@
 from maya import cmds, mel
+from PySide6.QtWidgets import QMessageBox
 import maya.api.OpenMaya as om
 
 class Cut():
@@ -19,7 +20,7 @@ class Cut():
         selection = cmds.ls(selection=True, objectsOnly=True) #On met la selection
         objet = cmds.ls(selection, dag=True, type="mesh") # On stock selection dans objet pour changer sont type
         if not objet:  #Si c'est pas un objet
-            cmds.warning("Sélectionner un mesh en mode object.") #Envoie Warning
+            selection_warning = QMessageBox.warning(self.ui, "Better Cut", "Sélectionner un mesh en mode object.") #Envoie Warning
             return
         return objet
 
@@ -84,7 +85,7 @@ class Cut():
         self.remove_callback() #On enleve le callback
         edges = self.get_cut_edges() #On regarde nos edges
         if not edges: #Si edges retourne rien on evite le crash
-            cmds.warning("Aucun nouvel edge trouvé.")
+            edge_warning = QMessageBox.warning(self.ui, "Better Cut", "Aucun nouvel edge trouvé.")
             return
 
         cmds.setToolTo("selectSuperContext") #Quitte le multi cut
@@ -102,9 +103,10 @@ class Cut():
             cmds.evalDeferred(self.activate_multicut)
             return
 
-        self.ui.setup_offset(pieces, base_center)
+        selected_piece = pieces[-1]
+        self.ui.setup_offset([selected_piece], base_center)
         cmds.selectMode(object=True)
-        cmds.select(pieces[-1], replace=True)
+        cmds.select(selected_piece, replace=True)
         cmds.evalDeferred(self.activate_multicut)
 
     #Fonction qui s'occupes de séparer le mesh
@@ -135,7 +137,7 @@ class Cut():
                     cmds.delete(gros_morceau)
             return pieces
         else:
-            cmds.warning("Couper le mesh en 2") #Sinon coupe le mesh en 2
+            full_cut_warning = QMessageBox.warning(self.ui, "Better Cut", "Couper le mesh en 2") #Sinon coupe le mesh en 2
 
     def get_area(self,piece):
         return cmds.polyEvaluate(piece, worldArea=True) #On regarde la taille
