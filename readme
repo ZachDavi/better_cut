@@ -1,26 +1,16 @@
-# Better Cut Tool
+# Better Cut
 
-Outil Maya (PySide6) qui étend le Multi-Cut : sépare le mesh, bouche le trou,
-supprime un morceau et écarte les morceaux avec un offset en direct.
+Module qui améliore l'outil multi cut de Maya. Il ajoute un shelf **Better Cut** avec un bouton qui ouvre une fenêtre PySide6 permettant de séparer/détruire un objet instantanément avec l'outil multi cut.
 
 ## Installation
 
-1. Copie `main.py`, `ui.py` et `cut.py` dans le même dossier
-   (par exemple `Documents/maya/scripts`).
-2. Dans Maya, ouvre le Script Editor (onglet Python).
-3. Lance :
-
-   import sys
-   sys.path.append(r"C:/chemin/vers/le/dossier")
-   import main
+1. Copie **`better_cut.mod`** et le dossier **`better_cut`** dans le dossier `modules` de Maya, côte à côte : `C:\Users\<nom>\Documents\maya\modules`
+>Note : Si le dossier `modules` n'existe pas, crée-le.
+2. Redémarre Maya complètement (un module n'est lu qu'au démarrage).
+3. Un onglet **Better Cut** apparaît dans le shelf.
 
 ## Utilisation
 
-1. Sélectionne un mesh (ou choisis-le dans la liste).
-2. Clique sur **Toggle Super Cut** et fais ta coupe (slice ou edge loop).
-3. Choisis les options : Fill Hole, Poke, Delete, Offset.
-4. Utilise le slider pour écarter les morceaux.
-
-## Prérequis
-
-Maya 2025 ou plus récent (PySide6).
+1. Clique sur l'onglet **Better Cut** du shelf, puis sur le bouton **Better Cut**.
+2. Dans la fenêtre, clique sur **Toggle Better Cut** pour activer l'outil (Assurez-vous de sélectionner un objet avant 
+   d'activer l'outil).
