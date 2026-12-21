@@ -84,11 +84,12 @@ class Cut():
     def on_cut_done(self):
         self.toggle_offset() #On regarde si on offset
         self.remove_callback() #On enleve le callback
-        edges = self.get_cut_edges() #On regarde nos edges
-
         if not self.mesh or not cmds.objExists(self.mesh):
+
             self.cut_pending = False
             return
+        
+        edges = self.get_cut_edges() #On regarde nos edges
         
         if not edges: #Si edges retourne rien on evite le crash
             edge_warning = QMessageBox.warning(self.ui, "Better Cut", "Aucun nouvel edge trouvé.")
