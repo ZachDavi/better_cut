@@ -5,6 +5,7 @@ import maya.api.OpenMaya as om
 class Cut():
 
     def __init__(self, ui):
+        self.mesh = None
         self.ui = ui
         self.callback_id = None   # Initialise callback a None parce que sinon maya donne une erreur
         self.cut_pending = False    #Même chose pour une variable que j'ai créé.
@@ -18,7 +19,7 @@ class Cut():
     #Fonction pour la selection du mesh
     def select_meshes(self):
         selection = cmds.ls(selection=True, objectsOnly=True) #On met la selection
-        objet = cmds.ls(selection, dag=True, type="mesh") # On stock selection dans objet pour changer sont type
+        objet = cmds.ls(selection, dag=True, type="mesh", noIntermediate=True) # On stock selection dans objet pour changer sont type
         if not objet:  #Si c'est pas un objet
             selection_warning = QMessageBox.warning(self.ui, "Better Cut", "Sélectionner un mesh en mode object.") #Envoie Warning
             return
@@ -84,6 +85,11 @@ class Cut():
         self.toggle_offset() #On regarde si on offset
         self.remove_callback() #On enleve le callback
         edges = self.get_cut_edges() #On regarde nos edges
+
+        if not self.mesh or not cmds.objExists(self.mesh):
+            self.cut_pending = False
+            return
+        
         if not edges: #Si edges retourne rien on evite le crash
             edge_warning = QMessageBox.warning(self.ui, "Better Cut", "Aucun nouvel edge trouvé.")
             return
